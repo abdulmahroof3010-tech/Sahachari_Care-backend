@@ -1,0 +1,71 @@
+import express from "express"
+import connectDB from "./config/dbconnect.js";
+import dotenv from "dotenv"
+dotenv.config();
+import { connectRedis } from "./config/redis.js";
+import cookieParser from "cookie-parser";
+import  cors from "cors"
+
+
+const PORT=process.env.PORT || 3000
+
+const app=express();
+
+import userRoute from "./routes/userRoute.js"
+import adminEquipmentRoute from "./routes/admin/adminEquipmentRoute.js";
+import equipmentRoute from "./routes/equipmentRoute.js"
+
+app.use(cors({origin: "http://localhost:5173",
+      credentials:true,
+}))
+
+
+app.use(express.json());
+app.use(express.urlencoded({extended:true}))
+app.use(cookieParser());
+
+
+app.use("/api/auth",userRoute);
+app.use("/api/equipment",equipmentRoute);
+
+
+
+
+
+
+
+
+//admin Routes
+app.use("/api/admin/equipment",adminEquipmentRoute)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const startServer=async()=>{
+    try{
+        await connectDB()
+        
+        app.listen(PORT ,()=>{
+            console.log(`Server is Running Successful ${PORT}`)
+        })
+        
+        connectRedis()
+
+    }catch(e){
+        console.log("server start error:",e);
+        process.exit(1);
+    }
+}
+
+startServer();
