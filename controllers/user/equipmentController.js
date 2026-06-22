@@ -18,12 +18,12 @@ export const getAllEquipment=async(req ,res)=>{
             filter.availableStock={$gt:0}
          }
 
-         if(availability ==="out_of_stock"){
+         if(availability ==="not_available"){
             filter.availableStock=0
          }
 
          const pageNumber=Number(page)>0 ?Number(page) :1;
-         const limitValue=Number(limit) >0 ? Number(limit) : 6;
+         const limitValue=Number(limit) >0 ? Number(limit) : 0;
          const skip=(pageNumber-1)*limitValue;
 
          const equipmentData=await equipmentModel.find(filter).skip(skip).limit(limitValue).lean(); 
@@ -50,5 +50,18 @@ export const getEquipmentById=async(req,res)=>{
         res.status(200).json({message:"successfuly equipment get by Id ",equipment:equipmentDataById})
     } catch(e){
         res.status(500).json({message:e.message})
+    }
+}
+
+export const  getCategories=async(req,res)=>{
+   
+    try{
+        const categories=await equipmentModel.distinct("category")
+
+        res.status(200).json({categories:categories})
+
+    }catch(e){
+        res.status(500).json({error:e.message})
+
     }
 }

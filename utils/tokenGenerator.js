@@ -11,9 +11,9 @@ const buildPayload=(email,userId,role)=>({
 const generateToken=(email,userId,role)=>{
     const payload=buildPayload(email,userId,role);
 
-    const AccessToken=jwt.sign(payload,process.env.ACCESSTOKEN_KEY,{expiresIn:"7d"});
+    const AccessToken=jwt.sign(payload,process.env.ACCESSTOKEN_KEY,{expiresIn:"1d"});
 
-    const RefreshToken=jwt.sign(payload,process.env.REFRESHTOKEN_KEY,{expiresIn:"7d"});
+    const RefreshToken=jwt.sign(payload,process.env.REFRESHTOKEN_KEY,{expiresIn:"20m"});
 
     return {AccessToken,RefreshToken}
 };

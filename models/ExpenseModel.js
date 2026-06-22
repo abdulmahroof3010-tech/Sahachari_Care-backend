@@ -5,6 +5,17 @@
             type:String,
             required:true
         },
+        category: {
+      type: String,
+      enum: [
+        "Equipment Purchase",
+        "Equipment Maintenance",
+        "Transportation",
+        "Utilities",
+        "Other",
+      ],
+      required: true,
+    },
 
         amount:{
             type:Number,

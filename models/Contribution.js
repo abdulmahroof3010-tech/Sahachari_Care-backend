@@ -13,15 +13,15 @@ const contributionSchema=mongoose.Schema({
     },
     houseName:{
         type:String,
-        required:true
+        
     },
     guardianName:{
         type:String ,
-        required:true
+        
     },
     contributionYear:{
         type :Number,
-        required:true
+       
     },
     amount:{
         type:Number,
@@ -32,7 +32,7 @@ const contributionSchema=mongoose.Schema({
     },
     transactionId:{
         type:String,
-        required:true
+        default:null
     },
     paymentStatus:{
         type:String,

@@ -14,6 +14,12 @@ const app=express();
 import userRoute from "./routes/userRoute.js"
 import adminEquipmentRoute from "./routes/admin/adminEquipmentRoute.js";
 import equipmentRoute from "./routes/equipmentRoute.js"
+import requestRoute from "./routes/equipmentRequestRoute.js"
+import donationRoute from "./routes/donationRoute.js"
+
+
+import adminDashbordRoutes from "./routes/admin/adminDashboardRoute.js"
+import adminRequestRoutes from "./routes/admin/adminRequestRoute.js"
 
 app.use(cors({origin: "http://localhost:5173",
       credentials:true,
@@ -27,6 +33,9 @@ app.use(cookieParser());
 
 app.use("/api/auth",userRoute);
 app.use("/api/equipment",equipmentRoute);
+app.use("/api/request",requestRoute);
+app.use("/api/donation",donationRoute);
+
 
 
 
@@ -36,7 +45,9 @@ app.use("/api/equipment",equipmentRoute);
 
 
 //admin Routes
+app.use("/api/admin/dashboard",adminDashbordRoutes)
 app.use("/api/admin/equipment",adminEquipmentRoute)
+app.use("/api/admin/requests",adminRequestRoutes)
 
 
 

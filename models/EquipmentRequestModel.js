@@ -1,55 +1,78 @@
-import mongoose from "mongoose";
+    import mongoose from "mongoose";
 
-const equipmentRequestSchema=mongoose.Schema({
-    userId:{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"User",
-        required:true
-    },
-    equipmentId:{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"Equipment",
-        require:true
-    },
-    patientName:{
-        type:String,
-        required:true
-    },
-    reason:{
-        type:String,
-        required:true
-    },
-    
-    status:{
-        type:String,
-        enum:["pending","approved","rejected","taken","returned","cancelled"],
-        default:"pending"
-    },
-    requestDate:{
-        type:Date,
+    const equipmentRequestSchema=mongoose.Schema({
+        userId:{
+            type:mongoose.Schema.Types.ObjectId,
+            ref:"Users",
+            default:null
+        },
+        equipmentId:{
+            type:mongoose.Schema.Types.ObjectId,
+            ref:"Equipment",
+            required:true
+        },
+        requestId:{
+            type:String,
+            unique:true
+        },
+        patientName:{
+            type:String,
+            required:true
+        },
+        phoneNumber:{
+            type:String,
+        },
+        address:{
+            type:String,
+        },
+        reason:{
+            type:String,
+            
+        },
         
-    },
+        status:{
+            type:String,
+            enum:["pending","approved","rejected","taken","returned","cancelled"],
+            default:"pending"
+        },
+        requestDate:{
+            type:Date,
+            default:Date.now,
+            
+        },
 
-    approvedDate:{
-        type:Date
-    },
-    takenDate:{
-        type:Date,
+        approvedDate:{
+            type:Date
+        },
+        takenDate:{
+            type:Date,
+            
+        },
+        expectedReturnDate:{
+            type:Date
+        },
+        returnedDate:{
+            type:Date,
+            
+        },
+        providedBy:{
+            type:String,
         
-    },
-    expectedReturnDate:{
-        type:Date
-    },
-    returnedDate:{
-        type:Date,
-        required:true
-    },
-    providedBy:{
-        type:String,
-        required:true
-    }
-},{timestamps:true});
+        },
+        takenBy:{
+            type:String
+        },
+        rejectionReason:{
+            type:String
+        },
+        pickupDate:{
+            type:Date
+        },
+        pickupTime:{
+            type:String
+        },
+    },{timestamps:true});
 
-const equipmentRequestModel=mongoose.model("EquipmentRequest",equipmentRequestSchema);
+    const equipmentRequestModel=mongoose.model("EquipmentRequest",equipmentRequestSchema);
 
-export default equipmentRequestModel
+    export default equipmentRequestModel
