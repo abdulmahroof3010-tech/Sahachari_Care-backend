@@ -20,6 +20,9 @@ import donationRoute from "./routes/donationRoute.js"
 
 import adminDashbordRoutes from "./routes/admin/adminDashboardRoute.js"
 import adminRequestRoutes from "./routes/admin/adminRequestRoute.js"
+import adminReturnTrackingRoute from "./routes/admin/adminReturnTrackingRoute.js"
+import adminContributionRoute from "./routes/admin/generalContributionRoute.js";
+import adminExpenseRoute from "./routes/admin/adminExpenseRoute.js";
 
 app.use(cors({origin: "http://localhost:5173",
       credentials:true,
@@ -39,26 +42,13 @@ app.use("/api/donation",donationRoute);
 
 
 
-
-
-
-
-
 //admin Routes
 app.use("/api/admin/dashboard",adminDashbordRoutes)
 app.use("/api/admin/equipment",adminEquipmentRoute)
-app.use("/api/admin/requests",adminRequestRoutes)
-
-
-
-
-
-
-
-
-
-
-
+app.use("/api/admin/requests",adminRequestRoutes);
+app.use("/api/admin/returns",adminReturnTrackingRoute);
+app.use("/api/admin/contribution",adminContributionRoute);
+app.use("/api/admin/expense",adminExpenseRoute);
 
 
 

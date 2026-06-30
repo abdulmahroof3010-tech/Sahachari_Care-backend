@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 const contributionSchema=mongoose.Schema({
     userId:{
         type:mongoose.Schema.Types.ObjectId,
-        ref:"User",
+        ref:"Users",
         required:true,
     },
     type:{
@@ -40,6 +40,10 @@ const contributionSchema=mongoose.Schema({
         default:"pending",
         required:true
     },
+    receiptNumber:{
+    type:String,
+    unique:true
+},
 
 },{timestamps:true});
 

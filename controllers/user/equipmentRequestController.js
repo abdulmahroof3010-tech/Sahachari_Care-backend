@@ -1,70 +1,88 @@
 import equipmentRequestModel from "../../models/EquipmentRequestModel.js";
 import equipmentModel from "../../models/EquipmentModel.js";
 import userModel from "../../models/UserModel.js";
+import { sendEmail } from "../../service/emailService.js";
 
 
 
 
 
 
-export const createRequest=async(req,res)=>{
-    try{
-        const {equipmentId,patientName,phoneNumber,address,reason, expectedReturnDate}=req.body;
+    export const createRequest=async(req,res)=>{
+        try{
+            const {equipmentId,patientName,phoneNumber,address,reason, expectedReturnDate}=req.body;
 
-        if(!equipmentId || !patientName || !address  || !expectedReturnDate){
-            return res.status(400).json({success:false,message:"All fields are required"})
-        }
-
-        const equipment =await equipmentModel.findById(equipmentId);
-
-        if(!equipment){
-            return res.status(404).json({success:false,message:"Equipment not found"})
-        }
-        
-        const user=await userModel.findById(req.user.userId);
-
-        if(!user){
-            return res.status(404).json({success:false,message:"User not found"})
-        }
-       if(!user.address){
-        user.address=address;
-        await user.save();
-       }
-
-        const existingRequest=await equipmentRequestModel.findOne({
-            userId:user._id,
-            equipmentId,
-            status:{
-                $in:["pending","approved","taken"]
+            if(!equipmentId || !patientName || !address  || !expectedReturnDate){
+                return res.status(400).json({success:false,message:"All fields are required"})
             }
-        })
 
-        if(existingRequest){
-            return res.status(400).json({success:false,message:"You already have an active  request for this equipment"})
+            const equipment =await equipmentModel.findById(equipmentId);
+
+            if(!equipment){
+                return res.status(404).json({success:false,message:"Equipment not found"})
+            }
+            
+            const user=await userModel.findById(req.user.userId);
+
+            if(!user){
+                return res.status(404).json({success:false,message:"User not found"})
+            }
+        if(!user.address){
+            user.address=address;
+            await user.save();
         }
 
+            const existingRequest=await equipmentRequestModel.findOne({
+                userId:user._id,
+                equipmentId,
+                status:{
+                    $in:["pending","approved","taken"]
+                }
+            })
 
-        const request =await equipmentRequestModel.create({
-            userId:user._id,
-            equipmentId,
-            patientName,
-            reason,
-            address,
-            phoneNumber,
-            expectedReturnDate,
-            requestDate:new Date(),
-            status:"pending"
+            if(existingRequest){
+                return res.status(400).json({success:false,message:"You already have an active  request for this equipment"})
+            }
+        const requestId=`REQ-${Date.now()}`;
+
+            const request =await equipmentRequestModel.create({
+                userId:user._id,
+                equipmentId,
+                patientName,
+                reason,
+                address,
+                phoneNumber,
+                expectedReturnDate,
+                requestDate:new Date(),
+                status:"pending",
+                requestId:requestId
+            });
+    try {
+        await sendEmail({
+            to: process.env.EMAIL_NAME,
+            subject: "New Equipment Request",
+            template: "equipments/newRequest",
+            data: {
+                requestId: request.requestId,
+                patientName: request.patientName,
+                equipmentName: equipment.name,
+                phoneNumber: phoneNumber,
+                requestDate: request.requestDate.toLocaleDateString("en-IN")
+            }
         });
-
-        res.status(201).json({success:true,message:"Request Submitted Successfully",request})
-
-
-
-    }catch(e){
-        res.status(500).json({success:false,message:"Internal server error"})
-
+    } catch (error) {
+        console.error("Email sending failed:", error);
     }
-}
+
+            res.status(201).json({success:true,message:"Request Submitted Successfully",request})
+
+
+
+        }catch(e){
+            res.status(500).json({success:false,message:"Internal server error"})
+
+        }
+    }
 
 
 

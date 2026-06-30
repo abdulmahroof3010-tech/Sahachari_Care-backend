@@ -12,13 +12,23 @@ const userSchema=mongoose.Schema({
     },
     phoneNumber:{
         type:String,
-        required:true
+        
     },
     password:{
         type:String,
-        required:true,
         select:false
     },
+    provider:{
+        type:String,
+        enum:["local","google"],
+        default:"local"
+    },
+
+    googleId:{
+        type:String,
+        default:null
+    },
+
     role:{
         default:"user",
         enum:["user","admin"],

@@ -1,4 +1,4 @@
-import { approveRequest, createRequest,getAllRequest,rejecteRequest,requestStatc } from "../../controllers/admin/adminRequestController.js";
+import { approveRequest, confirmTaken, createRequest,getAllRequest,getApprovedRequest,rejecteRequest,requestStatc } from "../../controllers/admin/adminRequestController.js";
 import { Router } from "express";
 import isAdmin from "../../middleware/isAdmin.js";
 
@@ -9,5 +9,7 @@ route.post("/create",isAdmin,createRequest);
 route.get("/statc",isAdmin,requestStatc);
 route.patch("/:id/approve",isAdmin,approveRequest);
 route.patch("/:id/reject",isAdmin,rejecteRequest);
+route.get("/approved",isAdmin,getApprovedRequest);
+route.patch("/:id/taken",isAdmin,confirmTaken)
 
 export default route;

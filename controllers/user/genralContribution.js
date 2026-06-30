@@ -51,6 +51,10 @@ export const verifyDonation=async(req,res)=>{
        if(expectedSignature !== razorpay_signature){
         return res.status(400).json({success:false,message:"Payment Verification failed"})
        }
+       const count = await constributionModel.countDocuments({type: "general"});
+       const receiptNumber = `GEN${String(count + 1).padStart(5, "0")}`;
+
+
 
        const donation=await constributionModel.create({
         userId,
@@ -58,6 +62,7 @@ export const verifyDonation=async(req,res)=>{
         amount,
         paymentMethod:"Online",
         transactionId:razorpay_payment_id,
+        receiptNumber,
         paymentStatus:"paid",
        })
 

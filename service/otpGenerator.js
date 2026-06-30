@@ -27,7 +27,7 @@ export const sendOtp=async(email,purpose)=>{
         const html=await renderTemplate(template,{otp});
 
         await transporter.sendMail({
-            from:`"Sachari Care" <${process.env.EMAIL_NAME} `,
+            from:`Sahachari Care" <${process.env.EMAIL_NAME} `,
             to :email,
             subject,
               html

@@ -14,22 +14,29 @@
         "Utilities",
         "Other",
       ],
-      required: true,
+   
     },
 
         amount:{
             type:Number,
-            required:true
-
-        },
+             },
         description:{
             type:String,
             required:true
         },
+
         expenseDate:{
             type:Date,
-            required:true
-        }
+        },
+         paidTo: String,
+         paymentMethod: {
+        type: String,
+        enum: ["Cash","UPI","Bank Transfer","Cheque","Card"]
+    },
+    isDeleted: {
+    type: Boolean,
+    default: false
+}
     },{timestamps:true});
 
     const expenseModel=mongoose.model("Expense",expenseSchema)

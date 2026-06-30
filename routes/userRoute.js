@@ -6,12 +6,14 @@ import authMiddleware from "../middleware/authmiddleware.js";
 import { registerController,verifyOtpController,
          resendOtpController,loginController,
          logoutController,forgotPasswordController,
-        VerifyOtpForgotController,resetPasswordController,getUserController } from "../controllers/user/authController.js";
+        VerifyOtpForgotController,resetPasswordController,getUserController, 
+        googleAuthController} from "../controllers/user/authController.js";
 
 
 const route=Router();
 
 route.post("/register",validate(registerValidation),registerController);
+route.post("/google",googleAuthController)
 route.post("/verify-otp",verifyOtpController);
 route.post("/resend-otp",resendOtpController);
 route.post("/login",validate(loginValidation),loginController);
