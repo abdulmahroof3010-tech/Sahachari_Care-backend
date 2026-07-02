@@ -23,6 +23,10 @@ import adminRequestRoutes from "./routes/admin/adminRequestRoute.js"
 import adminReturnTrackingRoute from "./routes/admin/adminReturnTrackingRoute.js"
 import adminContributionRoute from "./routes/admin/generalContributionRoute.js";
 import adminExpenseRoute from "./routes/admin/adminExpenseRoute.js";
+import adminFinancialRoute from "./routes/admin/adminFinancialRoute.js"
+import adminUserRoute from "./routes/admin/adminUserRoute.js"
+
+import "./cron/reminderCron.js"
 
 app.use(cors({origin: "http://localhost:5173",
       credentials:true,
@@ -49,6 +53,8 @@ app.use("/api/admin/requests",adminRequestRoutes);
 app.use("/api/admin/returns",adminReturnTrackingRoute);
 app.use("/api/admin/contribution",adminContributionRoute);
 app.use("/api/admin/expense",adminExpenseRoute);
+app.use("/api/admin/financial",adminFinancialRoute);
+app.use("/api/admin/users",adminUserRoute);
 
 
 

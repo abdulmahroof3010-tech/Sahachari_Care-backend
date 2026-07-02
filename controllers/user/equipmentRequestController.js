@@ -10,6 +10,7 @@ import { sendEmail } from "../../service/emailService.js";
 
     export const createRequest=async(req,res)=>{
         try{
+            console.log("front endsend form:",req.body);
             const {equipmentId,patientName,phoneNumber,address,reason, expectedReturnDate}=req.body;
 
             if(!equipmentId || !patientName || !address  || !expectedReturnDate){
@@ -27,11 +28,15 @@ import { sendEmail } from "../../service/emailService.js";
             if(!user){
                 return res.status(404).json({success:false,message:"User not found"})
             }
+
+            if (!user.phoneNumber && phoneNumber) {
+    user.phoneNumber = phoneNumber;
+}
         if(!user.address){
             user.address=address;
-            await user.save();
         }
-
+        await user.save();
+        
             const existingRequest=await equipmentRequestModel.findOne({
                 userId:user._id,
                 equipmentId,
@@ -89,9 +94,17 @@ import { sendEmail } from "../../service/emailService.js";
 export const getRequest=async(req,res)=>{
     try{
         
-        const requests=await equipmentRequestModel.find({userId:req.user.userId}).populate("equipmentId","name image category availableStock").sort({createdAt:-1})
+        const requests=await equipmentRequestModel.find({userId:req.user.userId}).populate("equipmentId","name image category availableStock").sort({createdAt:-1});
 
-        res.status(200).json({success:true,requests})
+        const updatedRequests = requests.map((request) => ({
+      ...request.toObject(),
+      mapLink:
+        request.status === "approved"
+          ? process.env.OFFICE_MAP_LINK
+          : null,
+    }));
+
+        res.status(200).json({success:true,requests:updatedRequests})
 
     }catch(e){
         res.status(500).json({success:false,message:"Internal server error"})

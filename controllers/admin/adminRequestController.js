@@ -95,7 +95,7 @@ export const getAllRequest = async (req, res) => {
     const requests = await equipmentRequestModel
       .find(filter)
       .populate("equipmentId", "name category")
-      .populate("userId", "phoneNumber address")
+      .populate("userId", "name phoneNumber address")
       .skip(skip)
       .limit(limitValue)
       .sort({ createdAt: -1 })
@@ -181,6 +181,14 @@ export const approveRequest = async (req, res) => {
     request.approvedDate = new Date();
 
     await request.save();
+
+    const formattedPickupTime = new Date(
+  `1970-01-01T${request.pickupTime}`
+).toLocaleTimeString("en-IN", {
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+});
 try {
     await sendEmail({
         to: request.userId.email,
@@ -190,7 +198,8 @@ try {
             userName: request.userId.name,
             equipmentName: request.equipmentId.name,
             pickupDate: request.pickupDate.toLocaleDateString("en-IN"),
-            pickupTime: request.pickupTime
+            pickupTime: formattedPickupTime,
+            mapLink:process.env.OFFICE_MAP_LINK
         }
     });
 } catch (error) {
@@ -205,6 +214,7 @@ try {
       .status(200)
       .json({ success: true, message: "Request approved successfully" });
   } catch (e) {
+     console.error(e);
     res.status(500).json({ success: false, message: "internal server error" });
   }
 };
@@ -258,6 +268,7 @@ export const rejecteRequest = async (req, res) => {
       .json({ success: true, message: "Request is Rejected successfully" });
   } catch (e) {
     res.status(500).json({ success: false, message: e.message });
+    console.log("error when in the refersh:",e)
   }
 };
 

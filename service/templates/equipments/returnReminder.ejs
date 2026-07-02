@@ -1,0 +1,45 @@
+<h2 style="color:#f59e0b; margin-bottom:20px;">
+    Equipment Return Reminder
+</h2>
+
+<p>
+    Hello <strong><%= userName %></strong>,
+</p>
+
+<p>
+    This is a reminder that the equipment you borrowed from <strong>Sahachari Care</strong> is due to be returned tomorrow.
+</p>
+
+<table
+    cellpadding="10"
+    cellspacing="0"
+    style="width:100%; border-collapse:collapse; margin:20px 0; border:1px solid #e5e7eb;"
+>
+    <tr>
+        <td><strong>Equipment</strong></td>
+        <td><%= equipmentName %></td>
+    </tr>
+
+    <tr>
+        <td><strong>Equipment Taken Date</strong></td>
+        <td><%= takenDate %></td>
+    </tr>
+
+    <tr>
+        <td><strong>Expected Return Date</strong></td>
+        <td><%= expectedReturnDate %></td>
+    </tr>
+</table>
+
+<p>
+    If you need the equipment for a longer period, please contact the Sahachari Care office before the return date so that we can review your request and update the return date if approved.
+</p>
+
+<p>
+    Thank you for your cooperation.
+</p>
+
+<p>
+    Regards,<br>
+    <strong>Sahachari Care Team</strong>
+</p>

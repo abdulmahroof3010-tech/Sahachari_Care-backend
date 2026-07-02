@@ -10,15 +10,15 @@ const tokenRegenerator=(req,res)=>{
             return res.status(401).json({message:"No Refresh Token Founded"})
         }
 
-        const decode=jwt.verify(token.process.env.REFRESHTOKEN_KEY);
+        const decode=jwt.verify(token,process.env.REFRESHTOKEN_KEY);
  
         const role=decode.role ?? decode.user;
 
-        const AccessToken=jwt.sign({email:decode.email,Id:decode.Id,role},process.env.ACCESSTOKEN_KEY,{expiresIn:"7d"});
+        const AccessToken=jwt.sign({email:decode.email,Id:decode.Id,role},process.env.ACCESSTOKEN_KEY,{expiresIn:"20m"});
          const RefreshToken=jwt.sign({email:decode.email,Id:decode.Id,role},process.env.REFRESHTOKEN_KEY,{expiresIn:"7d"});
 
-         res.cookies("Access_Token",AccessToken,{secure:false,sameSite:"lax",httpOnly:true})
-         .cookies("Refresh_Token",RefreshToken,{secure:false,sameSite:"lax",httpOnly:true})
+         res.cookie("Access_Token",AccessToken,{secure:false,sameSite:"lax",httpOnly:true})
+         .cookie("Refresh_Token",RefreshToken,{secure:false,sameSite:"lax",httpOnly:true})
          .json({message:"Successfuly Regenrator Access Token"})
 
     }catch(e){

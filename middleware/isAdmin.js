@@ -11,8 +11,9 @@ const isAdmin=async(req ,res,next)=>{
         if(!token){
         return res.status(401).json({message:"Unauthorized, please login first"})
         }
-
+        
         const decode=jwt.verify(token,process.env.ACCESSTOKEN_KEY);
+        console.log("decoded:",decode)
         const admin=await userModel.findById(decode.Id);
         console.log("admin ",admin)
         if(!admin){
@@ -25,6 +26,7 @@ const isAdmin=async(req ,res,next)=>{
 
         next();
     }catch(e){
+         console.error("isAdmin middleware error:", e);
         res.status(500).json({message:"internal server error"})
     }
 }

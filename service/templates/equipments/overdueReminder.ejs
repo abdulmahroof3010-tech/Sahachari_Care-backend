@@ -1,0 +1,50 @@
+<h2 style="color:#dc2626; margin-bottom:20px;">
+    Equipment Return Overdue
+</h2>
+
+<p>
+    Hello <strong><%= userName %></strong>,
+</p>
+
+<p>
+    Our records indicate that the equipment borrowed from
+    <strong>Sahachari Care</strong> has not yet been returned, and the expected return date has already passed.
+</p>
+
+<table
+    cellpadding="10"
+    cellspacing="0"
+    style="width:100%; border-collapse:collapse; margin:20px 0; border:1px solid #e5e7eb;"
+>
+    <tr>
+        <td><strong>Equipment</strong></td>
+        <td><%= equipmentName %></td>
+    </tr>
+
+    <tr>
+        <td><strong>Equipment Taken Date</strong></td>
+        <td><%= takenDate %></td>
+    </tr>
+
+    <tr>
+        <td><strong>Expected Return Date</strong></td>
+        <td><%= expectedReturnDate %></td>
+    </tr>
+</table>
+
+<p>
+    We kindly request you to return the equipment as soon as possible so it can be made available for other patients who may need it.
+</p>
+
+<p>
+    If you require the equipment for a longer period, please contact the Sahajari Care office immediately. If your request is approved, we will update your expected return date.
+</p>
+
+<p>
+    Thank you for your cooperation and understanding.
+</p>
+
+<p style="margin-top:30px;">
+    Regards,<br>
+    <strong>Sahachari Care Team</strong>
+</p>
