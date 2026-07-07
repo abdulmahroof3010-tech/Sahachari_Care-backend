@@ -64,4 +64,25 @@ export const  getCategories=async(req,res)=>{
         res.status(500).json({error:e.message})
 
     }
-}
+};
+
+export const getFeaturedEquipment = async (req, res) => {
+  try {
+    const equipments = await equipmentModel
+      .find({
+        availableStock: { $gt: 0 },
+      })
+      .sort({ createdAt: -1 })
+      .limit(4);
+
+    res.status(200).json({
+      success: true,
+      equipments,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch featured equipment",
+    });
+  }
+};

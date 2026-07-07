@@ -33,7 +33,7 @@ export const getFinancialRecord=async(req , res)=>{
 
      
         if(type ==="all" || type === "expense"){
-            const expenses=await expenseModel.find();
+            const expenses=await expenseModel.find({isDeleted:false});
 
             const expense=expenses.map((item)=>({
                 _id:item._id,
@@ -121,8 +121,10 @@ export const getFinancialSummary = async (req, res) => {
 
      
       expenseModel.aggregate([
+    
         {
           $match: {
+            isDeleted: false,
             expenseDate: {
               $gte: startOfMonth,
               $lt: endOfMonth,
