@@ -7,4 +7,5 @@ cron.schedule("0 8 * * *",async()=>{
     await overDueReminder();
 })
 
-console.log("Reminder cron initalized")
+console.log("Reminder cron initalized");
+

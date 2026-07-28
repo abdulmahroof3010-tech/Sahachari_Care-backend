@@ -33,12 +33,12 @@ export const getDashboardData=async(req ,res)=>{
         const towDaysLater=new Date(today);
         towDaysLater.setDate(towDaysLater.getDate()+2);
         towDaysLater.setHours(23,59,59,999);
-        console.log("todays date:",today);
-        console.log("towdayslater date:",towDaysLater)
+       
+        
         const upcomingReturns=await equipmentRequestModel.find({status:"taken",expectedReturnDate:{$lte:towDaysLater}}).populate("equipmentId","name")
                                   .populate("userId", "name email").sort({expectedReturnDate:1}).limit(5);
 
-        console.log(upcomingReturns)
+      
        const upcomingReturnsWithDays = upcomingReturns.map((item) => {
   const daysLeft = Math.ceil(
     (new Date(item.expectedReturnDate).setHours(0,0,0,0) -
@@ -52,7 +52,6 @@ export const getDashboardData=async(req ,res)=>{
   };
 });
 
-console.log("looing for the upcomingwithdays:",upcomingReturnsWithDays)
         const equipmentDistribution=await equipmentModel.find({},{name:1,totalStock:1,availableStock:1});
 
         const startDate=new Date();

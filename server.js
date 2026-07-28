@@ -6,10 +6,32 @@ import { connectRedis } from "./config/redis.js";
 import cookieParser from "cookie-parser";
 import  cors from "cors"
 
+import http from "http";
+import { Server } from "socket.io";
+
 
 const PORT=process.env.PORT || 3000
 
 const app=express();
+const server=http.createServer(app);
+
+const io=new Server(server,{
+    cors:{
+        origin:"http://localhost:5173",
+        credentials:true
+    }
+});
+
+app.set("io", io);
+
+io.on("connection",(socket)=>{
+    console.log("socket is Connected");
+    console.log("Socket id :",socket.id);
+    
+    socket.on("disconnect",()=>{
+           console.log("Socket Disconnected")
+    })
+})
 
 import userRoute from "./routes/userRoute.js"
 import adminEquipmentRoute from "./routes/admin/adminEquipmentRoute.js";
@@ -25,8 +47,10 @@ import adminContributionRoute from "./routes/admin/generalContributionRoute.js";
 import adminExpenseRoute from "./routes/admin/adminExpenseRoute.js";
 import adminFinancialRoute from "./routes/admin/adminFinancialRoute.js"
 import adminUserRoute from "./routes/admin/adminUserRoute.js"
+import adminNotificationRoute from "./routes/admin/adminNotificationRoute.js"
 
 import "./cron/reminderCron.js"
+
 
 app.use(cors({origin: "http://localhost:5173",
       credentials:true,
@@ -55,6 +79,7 @@ app.use("/api/admin/contribution",adminContributionRoute);
 app.use("/api/admin/expense",adminExpenseRoute);
 app.use("/api/admin/financial",adminFinancialRoute);
 app.use("/api/admin/users",adminUserRoute);
+app.use("/api/admin/notification",adminNotificationRoute);
 
 
 
@@ -63,7 +88,7 @@ const startServer=async()=>{
     try{
         await connectDB()
         
-        app.listen(PORT ,()=>{
+        server.listen(PORT ,()=>{
             console.log(`Server is Running Successful ${PORT}`)
         })
         

@@ -2,6 +2,7 @@ import equipmentRequestModel from "../../models/EquipmentRequestModel.js";
 import equipmentModel from "../../models/EquipmentModel.js";
 import userModel from "../../models/UserModel.js";
 import { sendEmail } from "../../service/emailService.js";
+import notificationModel from "../../models/Notification.js";
 
 
 
@@ -62,6 +63,16 @@ import { sendEmail } from "../../service/emailService.js";
                 status:"pending",
                 requestId:requestId
             });
+
+           const notification= await notificationModel.create({
+                title:"New Equipment Request",
+                message:`${user.name} requested ${equipment.name}`,
+                type:"request",
+                requestId:request._id,
+            })
+
+            const io=req.app.get("io");
+            io.emit("new-notification",notification)
     try {
         await sendEmail({
             to: process.env.EMAIL_NAME,

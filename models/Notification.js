@@ -1,12 +1,7 @@
 import mongoose from "mongoose";
 
 const notificationSchema=mongoose.Schema({
-    userId:{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"User",
-        required:true
-
-    },
+   
 
     title:{
         type:String,
@@ -17,15 +12,19 @@ const notificationSchema=mongoose.Schema({
         required:true
     },
     type:{
-        enum:["request","approval","rejection","reminder"],
+        enum:["request", "reminder","stock"],
         type:String,
         required:true
 
     },
     isRead:{
         type:Boolean,
-        required:true
-    }
+         default: false,
+    },
+    requestId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "EquipmentRequest"
+}
 },{timestamps:true});
 
 const notificationModel=mongoose.model("Notification",notificationSchema);

@@ -4,7 +4,7 @@ dotenv.config()
 
 const connectDB=async()=>{
     try{
-        console.log("connection string",process.env.DATABASE_URL)
+   
         await mongoose.connect(process.env.DATABASE_URL);
         console.log("DataBase Connected Successfuly")
     }catch(e){
