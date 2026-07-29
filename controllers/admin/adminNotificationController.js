@@ -3,8 +3,8 @@ import notificationModel from "../../models/Notification.js";
 
 export const getAllNotification=async(req ,res)=>{
     try{
-        const {isRead}=req.query;
-
+        console.log(req.query)
+        const {isRead,page=1,limit=5}=req.query;
         let filter={};
 
         if(isRead==="true"){
@@ -14,10 +14,16 @@ export const getAllNotification=async(req ,res)=>{
             filter.isRead=false
         };
 
-       const notifications=await notificationModel.find(filter).sort({createdAt:-1});
+        const currentPage=Number(page);
+        const pageLimit=Number(limit);
+        const skip=(currentPage-1)*pageLimit;
 
+       const notifications=await notificationModel.find(filter).sort({createdAt:-1}).skip(skip).limit(pageLimit);
+        console.log(notifications)
+         const totalNotifications = await notificationModel.countDocuments(filter);
+         const totalPages = Math.ceil(totalNotifications / pageLimit);
        
-       res.status(200).json({success:true,notifications})
+       res.status(200).json({success:true,notifications, currentPage, totalPages, totalNotifications,hasMore: currentPage < totalPages})
     }catch(e){
         res.status(500).json({success:false,message:"internal server error"})
     }

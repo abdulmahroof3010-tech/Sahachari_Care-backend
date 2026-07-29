@@ -49,7 +49,8 @@ import adminFinancialRoute from "./routes/admin/adminFinancialRoute.js"
 import adminUserRoute from "./routes/admin/adminUserRoute.js"
 import adminNotificationRoute from "./routes/admin/adminNotificationRoute.js"
 
-import "./cron/reminderCron.js"
+import "./cron/reminderCron.js";
+import "./cron/notificationCleanUp.js"
 
 
 app.use(cors({origin: "http://localhost:5173",
