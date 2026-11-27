@@ -21,13 +21,15 @@ export const registerController=async(req,res)=>{
 
         await client.set(`register:${email}`,JSON.stringify({name,email,phoneNumber,password:hasedPassword}),{EX:900});
 
-        const result=await sendOtp(email,"register");
+        const formattedPhoneNumber = `91${phoneNumber}`;
+
+        const result=await sendOtp(email,"register",formattedPhoneNumber);
 
         if(!result.success){
             return res.status(400).json({message:"Failed to send Otp"});
         }
 
-        res.status(200).json({message:"OTP send to email successfully"})
+        res.status(200).json({message:"OTP sent to WhatsApp successfully"})
 
   }catch(e){
     res.status(500).json({message:"server error"})
@@ -97,7 +99,17 @@ export const resendOtpController=async(req,res)=>{
             return res.status(400).json({message:"email is requied"})
         }
 
-        const result=await sendOtp(email,"register");
+        const pendingUser = await client.get(`register:${email}`);
+
+        if (!pendingUser) { 
+            return res.status(400).json({ message: "Registration expired. Please register again." });
+         
+        
+        }
+
+        const { phoneNumber } = JSON.parse(pendingUser);
+
+        const result=await sendOtp(email,"register",phoneNumber);
 
         if(!result.success){
             return res.status(500).json({message:"Failed to send OTP"})
@@ -155,7 +167,7 @@ export const forgotPasswordController=async(req,res)=>{
       return res.status(404).json({message:"User Not found"})
     }
 
-    const result=await sendOtp(email,"forgot")
+    const result=await sendOtp(email,"forgot",isUser.phoneNumber)
 
     if(!result.success){
       return res.status(400).json({message:"Failed to send Otp"})

@@ -64,8 +64,11 @@ export const overDueReminder=async()=>{
         const startOfToday=new Date(today);
         startOfToday.setHours(0,0,0,0);
 
+        const oneMonthAgo = new Date(startOfToday); 
+        oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
+
         const requests=await equipmentRequestModel.find({status:"taken",expectedReturnDate:{
-            $lt:startOfToday,
+           $gte: oneMonthAgo, $lt: startOfToday,
         }}).populate("userId", "name email").populate("equipmentId", "name");
 
         if (requests.length === 0) {
